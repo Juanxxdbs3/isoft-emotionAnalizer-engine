@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sentiment Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;600&family=IBM+Plex+Sans:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-theme="light">
+  <div class="scanline"></div>
+
+  <main>
+    <header>
+      <div class="header-top">
+        <div class="tag">NLP_ENGINE v1.0</div>
+        <button id="themeToggle" title="Toggle theme">◐ THEME</button>
+      </div>
+      <h1>SENTIMENT<br><span>ANALYZER</span></h1>
+      <p class="subtitle">distilbert-base-uncased · SST-2 · local inference</p>
+    </header>
+
+    <section class="input-section">
+      <label for="textInput">INPUT TEXT <span class="required">*</span></label>
+      <textarea
+        id="textInput"
+        placeholder="Enter text to analyze..."
+        rows="5"
+        maxlength="512"
+      ></textarea>
+      <div class="meta-row">
+        <span id="charCount">0 / 512</span>
+        <button id="analyzeBtn">
+          <span class="btn-label">ANALYZE</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="output-section" id="outputSection" aria-live="polite">
+      <div class="output-idle" id="outputIdle">
+        <span class="cursor">_</span> awaiting input
+      </div>
+
+      <div class="output-loading hidden" id="outputLoading">
+        <div class="loader-bar"><div class="loader-fill"></div></div>
+        <span>processing...</span>
+      </div>
+
+      <div class="output-result hidden" id="outputResult">
+        <div class="result-header">
+          <span class="result-label" id="resultLabel">—</span>
+          <span class="result-badge" id="resultBadge"></span>
+        </div>
+        <div class="score-row">
+          <span class="score-text">confidence</span>
+          <div class="score-bar-track">
+            <div class="score-bar-fill" id="scoreBarFill"></div>
+          </div>
+          <span class="score-value" id="scoreValue">—</span>
+        </div>
+        <div class="result-text" id="resultText"></div>
+      </div>
+
+      <div class="output-error hidden" id="outputError">
+        <span class="error-icon">✕</span>
+        <span id="errorMessage">An error occurred.</span>
+      </div>
+    </section>
+
+    <footer>
+      <span>RUNNING ON LOCALHOST:3000</span>
+      <span id="requestTime"></span>
+    </footer>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
